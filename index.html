@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Peringatan Sistem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  background:black;
+  color:lime;
+  font-family:monospace;
+  text-align:center;
+  padding-top:40px;
+}
+.bar{
+  width:80%;
+  border:1px solid lime;
+  margin:auto;
+}
+.fill{
+  width:0%;
+  height:20px;
+  background:lime;
+}
+</style>
+</head>
+<body>
+
+<h2>⚠️ PERINGATAN SISTEM ⚠️</h2>
+<p>Perangkat Anda terdeteksi virus berbahaya</p>
+
+<div class="bar">
+  <div class="fill" id="fill"></div>
+</div>
+
+<p id="status">Memindai perangkat...</p>
+
+<script>
+let w=0;
+let bar=document.getElementById("fill");
+let text=document.getElementById("status");
+
+let scan=setInterval(()=>{
+  if(w>=100){
+    clearInterval(scan);
+    text.innerHTML="❌ 12 FILE TERINFEKSI!";
+  }else{
+    w++;
+    bar.style.width=w+"%";
+  }
+},50);
+</script>
+
+</body>
+</html>
